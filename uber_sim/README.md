@@ -35,16 +35,6 @@ python -m ubersim.cli export                   # writes viz/standalone.html, jus
 Pick other months with `download --months 2026-01 2026-02 ...` (same list is picked up by `build`).
 Memory: files are streamed in 2M-row batches, so a 16 GB laptop is fine.
 
-## Smoke test without any download (synthetic data, not New York)
-
-```bash
-python tests/make_synthetic.py /tmp/synth 28
-mkdir -p /tmp/synth_out && cp /tmp/synth/geo.npz /tmp/synth/zones.geojson /tmp/synth_out/
-python -m ubersim.cli build --raw /tmp/synth --out /tmp/synth_out --sample-frac 0.03
-python -m ubersim.cli calibrate --out /tmp/synth_out
-python -m ubersim.cli simulate --out /tmp/synth_out
-python -m ubersim.cli export --out /tmp/synth_out
-```
 
 ## Known limits (worth stating in your write-up)
 
