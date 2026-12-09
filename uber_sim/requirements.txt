@@ -1,7 +1,0 @@
-numpy
-pandas
-pyarrow
-scikit-learn
-scipy
-geopandas
-shapely
